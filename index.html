@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#f5a43b"><title>Kitchen Chaos! — Diner Nights</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#f5a43b"><title>Kitchen Chaos! — The Regulars</title><style>
 *{box-sizing:border-box}body{margin:0;background:#39243e;color:#fff5d8;font-family:system-ui,-apple-system,sans-serif;touch-action:manipulation}#app{max-width:760px;margin:auto;min-height:100dvh;background:linear-gradient(#6c3b52,#3b283f);padding:12px;display:flex;flex-direction:column;gap:10px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.logo{font-size:clamp(22px,6vw,36px);font-weight:1000;text-shadow:3px 4px #ad4a3a;color:#ffda6a;letter-spacing:-1px}.pill{border:2px solid #fbdc91;border-radius:20px;background:#60384d;padding:6px 10px;font-weight:800;font-size:13px}.panel{border:3px solid #e8b56c;border-radius:19px;background:#4b3048;box-shadow:0 5px 0 #281d30;padding:12px}.orders{display:flex;gap:8px;overflow:auto;min-height:92px}.order{min-width:145px;background:#fff0c5;color:#543447;border-radius:12px;padding:8px;border:3px solid #bd8255}.order strong{display:block}.order small{font-weight:700}.order .bar{height:7px;border-radius:9px;background:#d5b39c;margin-top:7px;overflow:hidden}.order .bar>div{height:100%;background:#4fa86b}.stationTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}button{font:inherit;cursor:pointer;border:0}button:disabled{opacity:.4;cursor:not-allowed}.tab{padding:10px 3px;border-radius:12px;background:#91677b;color:#fff4dd;font-weight:900;border-bottom:4px solid #56334d;font-size:12px}.tab.active{background:#ffc75e;color:#523243;border-bottom-color:#c77b3e}.scene{position:relative;min-height:300px;flex:1;border:5px solid #d9a86a;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#9cd5cf 0 35%,#e6b879 35% 43%,#a45f4f 43% 100%);touch-action:none;user-select:none}.scene:before{content:"";position:absolute;top:0;left:0;right:0;height:33%;background:repeating-linear-gradient(90deg,transparent 0 90px,#ffffff33 91px 94px);pointer-events:none}.sceneTitle{position:absolute;top:10px;left:12px;background:#53324be8;border-radius:12px;padding:7px 12px;font-weight:1000;z-index:3}.surface{position:absolute;inset:20% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column}.board{width:75%;height:56%;border-radius:38px;background:#e7ad62;border:12px solid #bd784c;box-shadow:0 12px #6e403a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.food{font-size:clamp(70px,22vw,145px);filter:drop-shadow(5px 8px 2px #0004);touch-action:none;cursor:grab}.knife{font-size:38px;position:absolute;right:12px;bottom:8px}.pan{width:min(78vw,330px);height:min(78vw,330px);max-height:290px;border-radius:50%;background:radial-gradient(circle,#4b5156 0 59%,#a4a6a6 60% 65%,#34383e 66%);border:9px solid #55565a;box-shadow:0 12px #3b2932;display:flex;align-items:center;justify-content:center;position:relative}.pan:after{content:"";position:absolute;top:45%;left:97%;height:22px;width:85px;border-radius:12px;background:#30343c;z-index:0}.patty{font-size:110px;z-index:1;filter:drop-shadow(0 8px 3px #0006);cursor:pointer}
 .burgerPatty{width:138px;height:112px;border-radius:49% 51% 46% 54%;background:radial-gradient(ellipse at 34% 29%,#b96543 0 12%,#8d422c 42%,#622b20 78%,#49221c 100%);border:7px solid #733726;box-shadow:inset 0 0 0 4px #a75938,inset -12px -10px 14px #48221b,0 9px 5px #0005;transform:rotate(-8deg);position:relative;touch-action:manipulation}
 .burgerPatty:before{content:"";position:absolute;inset:16px 18px;border-radius:50%;background:repeating-linear-gradient(18deg,transparent 0 12px,#3e211b88 13px 17px,transparent 18px 29px);opacity:.75}
@@ -48,17 +48,20 @@ body{background:#263b40}#app{background:linear-gradient(145deg,#315c60,#24383e)}
 @keyframes basket-shake{25%{transform:translateX(-12px) rotate(-9deg)}75%{transform:translateX(12px) rotate(9deg)}}
 .fryer-basket,#chop,#patty,.drag{touch-action:none}
 @media(prefers-reduced-motion:reduce){.fryer-basket.shook #fryingFries{animation:none}}
-</style></head><body><main id="app"><header class="top"><div class="logo">🍳 Kitchen Chaos!</div><div class="pill" id="clock">⏱ 2:30</div><div class="pill" id="money">💰 $0</div></header><div id="challenge" class="challenge" hidden></div><section class="panel"><div style="display:flex;justify-content:space-between"><b>🧾 CUSTOMER ORDERS</b><b id="served">0 served</b></div><div class="orders" id="orders"></div></section><div class="recipeGuide" id="recipeGuide">📖 Tap an order to see its recipe.</div><nav class="stationTabs" id="tabs"><button class="tab active" data-tab="prep">🔪<br>PREP</button><button class="tab" data-tab="grill">🔥<br>GRILL</button><button class="tab" data-tab="fryer">🍟<br>FRYER</button><button class="tab" data-tab="plate">🍽️<br>PLATE</button></nav><section class="scene" id="scene"></section><section class="panel"><div class="status" id="status"></div><div class="actions" id="actions"></div></section><div class="footer">Kitchen Chaos! v0.5 • Diner Nights • Made for touchscreens</div></main><div class="intro" id="intro"><div class="modal"></div></div><script>
+.order.regular-ticket{background:#e8f2ac;color:#3b4d24;border-color:#759d5d}.order.regular-ticket.selected{border-color:#f5ce58}.regular-card{border-color:#86ac62;background:#f0f4cd}.regular-card .campaign-start{background:#4c6d37}.regular-card h3{color:#42562e}.stack-layer[data-layer="pickles"]{height:clamp(11px,4.4vw,22px)}
+</style></head><body><main id="app"><header class="top"><div class="logo">🍳 Kitchen Chaos!</div><div class="pill" id="clock">⏱ 2:30</div><div class="pill" id="money">💰 $0</div></header><div id="challenge" class="challenge" hidden></div><section class="panel"><div style="display:flex;justify-content:space-between"><b>🧾 CUSTOMER ORDERS</b><b id="served">0 served</b></div><div class="orders" id="orders"></div></section><div class="recipeGuide" id="recipeGuide">📖 Tap an order to see its recipe.</div><nav class="stationTabs" id="tabs"><button class="tab active" data-tab="prep">🔪<br>PREP</button><button class="tab" data-tab="grill">🔥<br>GRILL</button><button class="tab" data-tab="fryer">🍟<br>FRYER</button><button class="tab" data-tab="plate">🍽️<br>PLATE</button></nav><section class="scene" id="scene"></section><section class="panel"><div class="status" id="status"></div><div class="actions" id="actions"></div></section><div class="footer">Kitchen Chaos! v0.6 • The Regulars • Made for touchscreens</div></main><div class="intro" id="intro"><div class="modal"></div></div><script>
 (()=>{'use strict';const $=s=>document.querySelector(s),scene=$('#scene'),status=$('#status'),actions=$('#actions');let active='prep',time=150,cash=0,served=0,orders=[],nextOrder=0,spawnIn=0,playing=false,last=0,raf=0;let cheese=0,selectedOrder=null,combo=0,missed=0;let prep=0,prepared=0,patty=null,fries=null,burgers=0,portions=0,stack=[],platedFries=false,swipeStart=null, cancelDrag=null;const SAVE_KEY='kitchen-chaos-progress-v1',COST=30,RUSH_GOAL=5,RUSH_BONUS=30;
 const NIGHTS=[
  {name:'Opening Night',brief:'Shake a batch of fries, then send out your first burger combo.',limit:125,at:[0,14],menu:['Fries','Burger & fries']},
  {name:'Combo Night',brief:'Three tables, two combos and one fryer. Start a patty while the fries are in!',limit:145,at:[0,16,32],menu:['Burger & fries','Cheeseburger & fries','Classic burger']},
  {name:'The Midnight Review',brief:'Critic Margo Crumb wants the Midnight Special: cheeseburger and shaken fries. Serve all three tickets for a review.',limit:155,at:[0,20,38],menu:['Burger & fries','Fries','Midnight Special'],critic:true}
 ];
-let mode='normal',nightIndex=0,night=null,waste=0,criticRate=0;
-let progress={bank:0,grill:false,rushBest:0,rushWon:false,nights:0,criticStars:0},saveError=false;
+const REGULARS={name:'The Regulars',limit:145,at:[0,17,34],menu:['Plain Burger','The Dill Deal','Cheese & Crunch']};
+const REGULARS_BONUS=25;
+let mode='normal',nightIndex=0,night=null,waste=0,criticRate=0,prepKind='salad',pickleCuts=0,pickles=0;
+let progress={bank:0,grill:false,rushBest:0,rushWon:false,nights:0,criticStars:0,regularsBest:0},saveError=false;
 const safeCount=(v,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=0?Math.min(v,max):0;
-try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY));if(saved&&typeof saved==='object')progress={bank:Number.isSafeInteger(saved.bank)&&saved.bank>=0?saved.bank:0,grill:saved.grill===true,rushBest:Number.isSafeInteger(saved.rushBest)&&saved.rushBest>=0?saved.rushBest:0,rushWon:saved.rushWon===true,nights:safeCount(saved.nights,NIGHTS.length),criticStars:safeCount(saved.criticStars,3)}}catch{saveError=true}
+try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY));if(saved&&typeof saved==='object')progress={bank:Number.isSafeInteger(saved.bank)&&saved.bank>=0?saved.bank:0,grill:saved.grill===true,rushBest:Number.isSafeInteger(saved.rushBest)&&saved.rushBest>=0?saved.rushBest:0,rushWon:saved.rushWon===true,nights:safeCount(saved.nights,NIGHTS.length),criticStars:safeCount(saved.criticStars,3),regularsBest:safeCount(saved.regularsBest,REGULARS.menu.length)}}catch{saveError=true}
 function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(progress));saveError=false}catch{saveError=true}}
 const pattyBurnAt=()=>progress.grill?27:24;
 const fmt=t=>`${Math.floor(Math.max(0,t)/60)}:${String(Math.floor(Math.max(0,t)%60)).padStart(2,'0')}`;let handledTouch=null;
@@ -88,7 +91,10 @@ function btn(label,fn,disabled=false,secondary=false){const b=document.createEle
  'Fries':{side:true},
  'Cheeseburger':{burger:'cheese'},
  'Cheeseburger & fries':{burger:'cheese',side:true},
- 'Midnight Special':{burger:'cheese',side:true,critic:true}
+ 'Midnight Special':{burger:'cheese',side:true,critic:true},
+ 'Plain Burger':{burger:'plain',guest:'🍔 Alfie',request:'Just the patty and bun. Nothing green.'},
+ 'The Dill Deal':{burger:'dill',guest:'🥒 Dotty',request:'Pickles in place of salad, please.'},
+ 'Cheese & Crunch':{burger:'crunch',side:true,guest:'🧀 June',request:'Salad, cheese, pickles and a side of fries.'}
 };
 const normalMenu=['Burger & fries','Classic burger','Fries','Cheeseburger','Cheeseburger & fries'];
 function order(){
@@ -100,20 +106,22 @@ function order(){
 function renderOrders(){
  const root=$('#orders');root.innerHTML='';
  const chosen=orders.find(o=>o.id===selectedOrder)||orders[0];selectedOrder=chosen?.id??null;
- if(!chosen){root.innerHTML='<span style="padding:14px">No orders waiting — prep for the next ticket!</span>';$('#recipeGuide').textContent='No orders waiting.';return}
+ if(!chosen){root.innerHTML='<span style="padding:14px">No orders waiting — prep for the next ticket!</span>';$('#recipeGuide').textContent='No orders waiting.';refreshPlateGuide();return}
  for(const o of orders){
   const critic=RECIPES[o.type].critic,el=document.createElement('button');el.type='button';
-  el.className='order'+(chosen.id===o.id?' selected':'')+(critic?' critic-ticket':'');
+  el.className='order'+(chosen.id===o.id?' selected':'')+(critic?' critic-ticket':'')+(RECIPES[o.type].guest?' regular-ticket':'');
   el.setAttribute('aria-pressed',String(chosen.id===o.id));
   bindTap(el,()=>{selectedOrder=o.id;renderOrders()});
-  el.innerHTML=`<strong>${critic?'⭐ CRITIC':'🎟 #'+o.id}</strong><small>${o.type}</small><div class="bar"><div style="width:${Math.max(0,100-o.age/o.deadline*100)}%;background:${o.age>o.deadline*.75?'#df6752':'#4fa86b'}"></div></div><small>${Math.max(0,Math.ceil(o.deadline-o.age))}s left</small>`;
+  el.innerHTML=`<strong>${critic?'⭐ CRITIC':RECIPES[o.type].guest||('🎟 #'+o.id)}</strong><small>${o.type}</small><div class="bar"><div style="width:${Math.max(0,100-o.age/o.deadline*100)}%;background:${o.age>o.deadline*.75?'#df6752':'#4fa86b'}"></div></div><small>${Math.max(0,Math.ceil(o.deadline-o.age))}s left</small>`;
   root.append(el);
  }
  const recipe=RECIPES[chosen.type];
- const ingredients=[recipe.burger?'🍔 cooked patty + 🥗 chopped salad':'',recipe.burger==='cheese'?'🧀 cheese':'',recipe.side?(night?'🍟 shaken fries':'🍟 fries'):''].filter(Boolean);
- $('#recipeGuide').innerHTML=`📖 <b>${recipe.critic?'Margo Crumb':('Order #'+chosen.id)}: ${chosen.type}</b> — ${ingredients.join(' + ')}`;
+ const layers=recipe.burger?burgerRecipes[recipe.burger]:[];
+ const ingredients=[recipe.burger?'🍔 cooked patty':'',layers.includes('salad')?'🥗 chopped salad':'',layers.includes('cheese')?'🧀 cheese':'',layers.includes('pickles')?'🥒 sliced pickles':'',recipe.side?(night?'🍟 shaken fries':'🍟 fries'):''].filter(Boolean);
+ $('#recipeGuide').innerHTML=`📖 <b>${recipe.critic?'Margo Crumb':recipe.guest||('Order #'+chosen.id)}: ${chosen.type}</b> — ${ingredients.join(' + ')}${recipe.request?' · '+recipe.request:''}`;
+ refreshPlateGuide();
 }
-function switchTo(s){active=s;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===s));render()}document.querySelectorAll('.tab').forEach(b=>bindTap(b,()=>{if(playing)switchTo(b.dataset.tab)}));function art(kind){let shapes='';if(kind==='tomato')shapes='<ellipse cx="60" cy="58" rx="45" ry="35" fill="#c53a29"/><ellipse cx="56" cy="49" rx="40" ry="29" fill="#ef5840"/><ellipse cx="38" cy="36" rx="12" ry="6" fill="#ff9c79"/><path d="M60 30L40 18 57 20 64 8 69 22 85 19 72 31Z" fill="#438e42"/>';if(kind==='salad')shapes=Array.from({length:7},(_,i)=>`<ellipse cx="${25+i*12}" cy="${45+(i%3)*15}" rx="16" ry="10" fill="${i%2?'#e94d39':'#6bb747'}" stroke="#fff0a5" stroke-width="2"/>`).join('');if(kind==='fries')shapes=Array.from({length:9},(_,i)=>`<rect x="${18+i*9}" y="${18+(i%3)*9}" width="10" height="65" rx="3" fill="${i%2?'#ffc44e':'#eaa334'}" stroke="#b97727" transform="rotate(${(i-4)*5} 60 60)"/>`).join('');if(kind==='burger'||kind==='cheeseburger')shapes='<path d="M13 70Q60 60 107 70L101 82Q60 96 19 82Z" fill="#d78a38"/><rect x="12" y="56" width="96" height="19" rx="10" fill="#75412a"/><path d="M12 55L25 48 38 55 50 48 65 55 80 48 108 55 100 62 15 62Z" fill="#65a944"/>'+ (kind==='cheeseburger'?'<path d="M15 53H105L82 69 60 56 35 67Z" fill="#ffcf49"/>':'')+'<path d="M13 49Q15 10 60 10Q105 10 107 49Z" fill="#e6a04c" stroke="#bd7732" stroke-width="3"/>'+[25,43,62,80,94].map((x,i)=>`<ellipse cx="${x}" cy="${25+i%2*9}" rx="3" ry="1.5" fill="#fff1bd" transform="rotate(-25 ${x} 25)"/>`).join('');return `<span class="art"><svg viewBox="0 0 120 100" aria-hidden="true">${shapes}</svg></span>`}function steam(){return '<div class="steam">'+[25,42,58,73].map((x,i)=>`<i style="--x:${x}%;--d:${i*.35}s"></i>`).join('')+'</div>'}function dragItem(label,enabled,fn,target){
+function switchTo(s){active=s;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===s));render()}document.querySelectorAll('.tab').forEach(b=>bindTap(b,()=>{if(playing)switchTo(b.dataset.tab)}));function art(kind){let shapes='';if(kind==='tomato')shapes='<ellipse cx="60" cy="58" rx="45" ry="35" fill="#c53a29"/><ellipse cx="56" cy="49" rx="40" ry="29" fill="#ef5840"/><ellipse cx="38" cy="36" rx="12" ry="6" fill="#ff9c79"/><path d="M60 30L40 18 57 20 64 8 69 22 85 19 72 31Z" fill="#438e42"/>';if(kind==='salad')shapes=Array.from({length:7},(_,i)=>`<ellipse cx="${25+i*12}" cy="${45+(i%3)*15}" rx="16" ry="10" fill="${i%2?'#e94d39':'#6bb747'}" stroke="#fff0a5" stroke-width="2"/>`).join('');if(kind==='pickle')shapes='<rect x="16" y="28" width="88" height="43" rx="21" fill="#78983d" stroke="#42622c" stroke-width="5" transform="rotate(-15 60 50)"/><path d="M34 40q22-12 49-10" fill="none" stroke="#c3d978" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="56" r="2" fill="#44652b"/><circle cx="78" cy="57" r="3" fill="#44652b"/>';if(kind==='pickle-slices')shapes=[34,61,87].map((x,i)=>`<ellipse cx="${x}" cy="${50+(i%2)*12}" rx="19" ry="15" fill="#a7bd5f" stroke="#537033" stroke-width="5"/><circle cx="${x}" cy="${50+(i%2)*12}" r="5" fill="#d2df91"/>`).join('');if(kind==='fries')shapes=Array.from({length:9},(_,i)=>`<rect x="${18+i*9}" y="${18+(i%3)*9}" width="10" height="65" rx="3" fill="${i%2?'#ffc44e':'#eaa334'}" stroke="#b97727" transform="rotate(${(i-4)*5} 60 60)"/>`).join('');if(kind==='burger'||kind==='cheeseburger')shapes='<path d="M13 70Q60 60 107 70L101 82Q60 96 19 82Z" fill="#d78a38"/><rect x="12" y="56" width="96" height="19" rx="10" fill="#75412a"/><path d="M12 55L25 48 38 55 50 48 65 55 80 48 108 55 100 62 15 62Z" fill="#65a944"/>'+ (kind==='cheeseburger'?'<path d="M15 53H105L82 69 60 56 35 67Z" fill="#ffcf49"/>':'')+'<path d="M13 49Q15 10 60 10Q105 10 107 49Z" fill="#e6a04c" stroke="#bd7732" stroke-width="3"/>'+[25,43,62,80,94].map((x,i)=>`<ellipse cx="${x}" cy="${25+i%2*9}" rx="3" ry="1.5" fill="#fff1bd" transform="rotate(-25 ${x} 25)"/>`).join('');return `<span class="art"><svg viewBox="0 0 120 100" aria-hidden="true">${shapes}</svg></span>`}function steam(){return '<div class="steam">'+[25,42,58,73].map((x,i)=>`<i style="--x:${x}%;--d:${i*.35}s"></i>`).join('')+'</div>'}function dragItem(label,enabled,fn,target){
 const b=document.createElement('button');b.className='drag';b.textContent=label;b.disabled=!enabled;actions.append(b);
 let suppressClick=false;
 b.onclick=e=>{if(playing&&(!suppressClick||e.detail===0))fn()};
@@ -137,26 +145,49 @@ b.onpointerdown=e=>{
 }
 const canFlip=()=>!!patty&&!patty.flipped&&patty.cook>=9&&patty.cook<=pattyBurnAt();
 function flipPatty(){if(playing&&canFlip()){patty.flipped=true;refreshCooking()}}
-const standard=['bottom','patty','salad','top'],withCheese=['bottom','patty','salad','cheese','top'];
-const layerName={bottom:'Bottom bun',patty:'Patty',salad:'Salad',cheese:'Cheese',top:'Top bun'};
-const stockFor={patty:()=>burgers,salad:()=>prepared,cheese:()=>cheese};
-function adjustStock(kind,delta){if(kind==='patty')burgers+=delta;if(kind==='salad')prepared+=delta;if(kind==='cheese')cheese+=delta}
+const burgerRecipes={
+ classic:['bottom','patty','salad','top'],cheese:['bottom','patty','salad','cheese','top'],
+ plain:['bottom','patty','top'],dill:['bottom','patty','pickles','top'],crunch:['bottom','patty','salad','cheese','pickles','top']
+};
+const plateLayers=()=>mode==='regulars'?Object.values(burgerRecipes):[burgerRecipes.classic,burgerRecipes.cheese];
+const isPrefix=(layers,recipe)=>layers.length<=recipe.length&&layers.every((key,i)=>recipe[i]===key);
+const layerName={bottom:'Bottom bun',patty:'Patty',salad:'Salad',cheese:'Cheese',pickles:'Pickles',top:'Top bun'};
+const stockFor={patty:()=>burgers,salad:()=>prepared,cheese:()=>cheese,pickles:()=>pickles};
+function adjustStock(kind,delta){if(kind==='patty')burgers+=delta;if(kind==='salad')prepared+=delta;if(kind==='cheese')cheese+=delta;if(kind==='pickles')pickles+=delta}
 function matchesPlate(o){
  const {burger,side}=RECIPES[o.type];
  if(Boolean(side)!==platedFries)return false;
  if(!burger)return stack.length===0;
- const recipe=burger==='cheese'?withCheese:standard;
- return stack.length===recipe.length&&recipe.every((key,i)=>stack[i]===key);
+ const recipe=burgerRecipes[burger];
+ return stack.length===recipe.length&&isPrefix(stack,recipe);
 }
-function stackOptions(){if(!stack.length)return ['bottom'];if(stack.length===1)return ['patty'];if(stack.length===2)return ['salad'];if(stack.at(-1)==='salad')return ['cheese','top'];if(stack.at(-1)==='cheese')return ['top'];return []}
+function stackOptions(){return [...new Set(plateLayers().filter(recipe=>isPrefix(stack,recipe)&&recipe[stack.length]).map(recipe=>recipe[stack.length]))]}
+function refreshPlateGuide(){
+ if(active!=='plate')return;
+ const chosen=orders.find(o=>o.id===selectedOrder)||orders[0];
+ const recipe=chosen?RECIPES[chosen.type]:null;
+ const layers=recipe?.burger?burgerRecipes[recipe.burger]:[];
+ const matching=orders[serveIndex()];
+ const placeholder=scene.querySelector('.plate-placeholder');
+ if(placeholder)placeholder.textContent=recipe?(recipe.burger?'Bottom bun first':'Fries only'):'No ticket yet';
+ const message=!recipe?'No tickets waiting. You can prep ingredients for the next order.':
+ matching&&matching.id===chosen.id?'Ticket matches. Serve it!':
+ matching?'This plate matches '+(RECIPES[matching.type].guest||'ticket #'+matching.id)+'. You can serve it or adjust the plate.':
+ !recipe.burger?(stack.length?'This ticket is fries only. Tap the bottom bun to clear the burger.':portions?'Add fries on their own, then serve.':'Cook fries at the fryer, then plate them on their own.'):
+ !isPrefix(stack,layers)?'Check this ticket: tap a wrong layer to remove it.':
+ layers[stack.length]?'Add '+layerName[layers[stack.length]].toLowerCase()+'.':
+ recipe.side&&!platedFries?'Add fries for this combo.':'Tap plated fries to remove the side.';
+ if(status.textContent!==message)status.textContent=message;
+}
 function addLayer(key){if(!stackOptions().includes(key)||(stockFor[key]&&stockFor[key]()<=0))return;adjustStock(key,-1);stack.push(key);render()}
-function removeLayer(key){const index=stack.indexOf(key);if(index<0)return;for(const k of stack.splice(index,key==='cheese'?1:stack.length-index))adjustStock(k,1);render()}
+function removeLayer(key){const index=stack.indexOf(key);if(index<0)return;const single=stack.filter((_,i)=>i!==index);const count=plateLayers().some(recipe=>isPrefix(single,recipe))?1:stack.length-index;for(const k of stack.splice(index,count))adjustStock(k,1);render()}
 function clearPlate(){for(const key of stack)adjustStock(key,1);stack=[];if(platedFries)portions++;platedFries=false;render()}
 const layerShapes={
  bottom:'<path d="M3 6Q62 0 121 6L113 24Q62 37 11 24Z" fill="#d68b3e" stroke="#a85832" stroke-width="2"/><path d="M9 10Q62 21 115 10" fill="none" stroke="#f6c36a" stroke-width="4"/>',
  patty:'<path d="M3 12C3 0 121 0 121 12L119 22C112 33 12 33 5 22Z" fill="#75503a" stroke="#513423" stroke-width="2"/><path d="M13 14L49 8M44 18L80 10M78 19L112 13" stroke="#bb8660" stroke-width="3"/>',
  salad:'<path d="M3 9L18 3 30 8 46 3 63 8 82 3 97 8 120 3 116 18 102 25 87 19 67 25 49 18 28 25 6 18Z" fill="#74ac49" stroke="#497638" stroke-width="2"/><ellipse cx="34" cy="8" rx="19" ry="5" fill="#e85643"/><ellipse cx="86" cy="7" rx="19" ry="5" fill="#e85643"/>',
  cheese:'<path d="M3 4H121L110 16 91 13 73 26 62 15 39 23 21 13 3 18Z" fill="#ffd24f" stroke="#d9952d" stroke-width="2"/>',
+ pickles:'<ellipse cx="25" cy="16" rx="24" ry="10" fill="#6f9035" stroke="#456225" stroke-width="3"/><ellipse cx="63" cy="12" rx="24" ry="10" fill="#a1bc45" stroke="#54732b" stroke-width="3"/><ellipse cx="100" cy="16" rx="22" ry="10" fill="#7f9b38" stroke="#456225" stroke-width="3"/><path d="M13 14h3m15 4h3m20-7h3m12 3h3m19 3h3m11 1h3" stroke="#deeb82" stroke-width="2" stroke-linecap="round"/>',
  top:'<path d="M3 29C9 -3 114 -3 121 29Q62 36 3 29Z" fill="#ecab51" stroke="#b87037" stroke-width="2"/><path d="M26 13l5 -2m12 4l5 -2m16 -3l5 2m14 3l5 -2m10 7l5 -2" stroke="#fff0ba" stroke-width="2.5" stroke-linecap="round"/>'
 };
 function burgerLayers(){return stack.map(key=>`<button type="button" class="stack-layer" data-layer="${key}" aria-label="Remove ${layerName[key].toLowerCase()}"><svg viewBox="0 0 124 34" preserveAspectRatio="none" aria-hidden="true">${layerShapes[key]}</svg></button>`).join('')}
@@ -203,7 +234,23 @@ function refreshCooking(){
    status.textContent=burnt?'Fries burnt. Discard them and start again.':ready?(night?'Crispy! Swipe up on the basket or tap Lift fries.':'Fries are crispy! Collect your portion.'):canShake()?'Swipe left or right across the basket to shake it, or tap Shake basket.':`Frying ${Math.floor(item.cook)}s / ${fryerReadyAt}s${night?(item.shaken?' • Shaken ✓':' • Get ready to shake'):' • Don’t let them burn!'}`;
  }
 }
-function render(){cancelDrag?.();swipeStart=null;scene.innerHTML='';actions.innerHTML='';let html='';if(active==='prep'){html=`<div class="sceneTitle">🔪 Chopping board</div><div class="surface"><div class="board" id="chop"><span class="food">${art(prep>=5?'salad':'tomato')}</span><span class="knife"></span></div><div class="progress"><div style="width:${prep/5*100}%"></div></div></div>`;status.textContent=`Swipe across the tomato to chop it! ${prep}/5 slices • Prepared salad: ${prepared} • Cheese slices: ${cheese}`;btn('🥗 Collect chopped salad',()=>{prepared++;prep=0;render()},prep<5);btn('🧀 Slice cheese',()=>{cheese++;render()});}
+function chopOnce(){
+ if(active!=='prep'||!playing)return;
+ if(mode==='regulars'&&prepKind==='pickle'){if(pickleCuts>=3)return;pickleCuts++}else{if(prep>=5)return;prep++}
+ render();
+}
+function render(){cancelDrag?.();swipeStart=null;scene.innerHTML='';actions.innerHTML='';let html='';if(active==='prep'){
+ const pickle=mode==='regulars'&&prepKind==='pickle',goal=pickle?3:5,cuts=pickle?pickleCuts:prep;
+ const food=pickle?(cuts>=goal?'pickle-slices':'pickle'):(cuts>=goal?'salad':'tomato');
+ html=`<div class="sceneTitle">🔪 Chopping board</div><div class="surface"><div class="board" id="chop"><span class="food">${art(food)}</span><span class="knife"></span></div><div class="progress"><div style="width:${cuts/goal*100}%"></div></div></div>`;
+ status.textContent=`Swipe across the ${pickle?'pickle':'tomato'} to chop it! ${cuts}/${goal} slices • Salad: ${prepared} • Cheese: ${cheese}${mode==='regulars'?' • Pickles: '+pickles:''}`;
+ if(mode==='regulars'){
+  btn(pickle?'🍅 Switch to tomato':'🥒 Switch to pickle',()=>{prepKind=pickle?'salad':'pickle';render()},false,true);
+  btn('🔪 Make a slice',chopOnce,cuts>=goal,true);
+ }
+ btn(pickle?'🥒 Collect sliced pickles':'🥗 Collect chopped salad',()=>{if(pickle){pickles++;pickleCuts=0}else{prepared++;prep=0}render()},cuts<goal);
+ btn('🧀 Slice cheese',()=>{cheese++;render()});
+}
 else if(active==='grill'){const pct=patty?Math.min(100,patty.cook/18*100):0;html=`<div class="sceneTitle">🔥 Sizzling grill</div><div class="surface"><div class="pan"><span class="${patty?`patty burgerPatty ${patty.cook>pattyBurnAt()?'burnt':patty.flipped?'flipped':''}`:'patty'}" id="patty" role="button" aria-label="Flip burger patty">${patty?'':''}</span>${patty?steam():''}</div><div class="progress"><div style="width:${pct}%;background:${patty&&patty.cook>pattyBurnAt()?'#d54d43':'#82d68d'}"></div></div></div><div class="heat">${patty?patty.cook>pattyBurnAt()?'🔥 BURNT!':patty.cook>=18&&patty.flipped?'✅ READY':patty.cook>=9&&!patty.flipped?'↪️ FLIP NOW':'♨️ SIZZLING':'Grill empty'}</div>`;status.textContent=patty?`Cook ${Math.floor(patty.cook)}s / 18s • ${patty.flipped?'Flipped ✓':'Swipe up (or tap) after 9 seconds to flip!'}`:`Cooked patties: ${burgers}. Start grilling!`;dragItem('Drag raw patty',!patty,()=>{if(!patty){patty={cook:0,flipped:false};render()}},'.pan');btn('↪️ Flip patty',flipPatty,!canFlip(),true).id='flipPattyButton';btn('🍔 Collect cooked patty',()=>{if(!patty||patty.cook<18||!patty.flipped||patty.cook>pattyBurnAt())return;burgers++;patty=null;render()},!patty||patty.cook<18||!patty.flipped||patty.cook>pattyBurnAt()).id='collectCooked';btn('🗑 Discard burnt patty',()=>{if(!patty||patty.cook<=pattyBurnAt())return;patty=null;render()},!patty||patty.cook<=pattyBurnAt(),true).id='discardCooked'}
 else if(active==='fryer'){
  const pct=fries?Math.min(100,fries.cook/fryerReadyAt*100):0;
@@ -217,8 +264,7 @@ else if(active==='fryer'){
 else{
  html=`<div class="sceneTitle">🍽️ Plating station</div><div class="surface"><div class="plate">${stack.length||!platedFries?`<div class="burger-stack">${stack.length?burgerLayers():'<span class="plate-placeholder">Bottom bun first</span>'}</div>`:''}${platedFries?`<button type="button" class="plate-side" aria-label="Remove fries">${art('fries')}</button>`:''}</div></div>`;
  const next=stackOptions();
- status.textContent=`${next.includes('bottom')?'Drag the bottom bun onto the plate.':next.includes('patty')?'Add a cooked patty.':next.includes('salad')?'Add chopped salad.':next.includes('cheese')?'Add cheese if the ticket asks for it, then the top bun.':next.includes('top')?'Finish with the top bun.':'Burger stacked! Add any sides, then serve.'} Tap a layer to remove it.`;
- for(const key of ['bottom','patty','salad','cheese','top']){
+ for(const key of (mode==='regulars'?['bottom','patty','salad','cheese','pickles','top']:['bottom','patty','salad','cheese','top'])){
    const qty=stockFor[key]?.();
    dragItem(layerName[key]+(typeof qty==='number'?` (${qty})`:''),next.includes(key)&&(typeof qty!=='number'||qty>0),()=>addLayer(key),'.plate');
  }
@@ -228,8 +274,8 @@ else{
  btn('↩️ Clear plate',clearPlate,!stack.length&&!platedFries,true);
 }
 scene.innerHTML=html;
-if(active==='plate'){for(const layer of scene.querySelectorAll('[data-layer]'))bindTap(layer,()=>removeLayer(layer.dataset.layer));const side=scene.querySelector('.plate-side');if(side)bindTap(side,()=>{if(platedFries){platedFries=false;portions++;render()}})}
-if(active==='prep'){const board=$('#chop');board.addEventListener('pointerdown',e=>{swipeStart={x:e.clientX,y:e.clientY};board.setPointerCapture(e.pointerId)});board.addEventListener('pointercancel',()=>{swipeStart=null});board.addEventListener('pointerup',e=>{if(!swipeStart)return;const startX=swipeStart.x;const distance=Math.hypot(e.clientX-swipeStart.x,e.clientY-swipeStart.y);swipeStart=null;if(distance>35&&Math.abs(e.clientX-startX)>20&&prep<5){prep++;render()}})}if(active==='grill'&&patty){
+if(active==='plate'){refreshPlateGuide();for(const layer of scene.querySelectorAll('[data-layer]'))bindTap(layer,()=>removeLayer(layer.dataset.layer));const side=scene.querySelector('.plate-side');if(side)bindTap(side,()=>{if(platedFries){platedFries=false;portions++;render()}})}
+if(active==='prep'){const board=$('#chop');board.addEventListener('pointerdown',e=>{swipeStart={x:e.clientX,y:e.clientY};board.setPointerCapture(e.pointerId)});board.addEventListener('pointercancel',()=>{swipeStart=null});board.addEventListener('pointerup',e=>{if(!swipeStart)return;const startX=swipeStart.x;const distance=Math.hypot(e.clientX-swipeStart.x,e.clientY-swipeStart.y);swipeStart=null;if(distance>35&&Math.abs(e.clientX-startX)>20)chopOnce()})}if(active==='grill'&&patty){
 const el=$('#patty');let touch=null;
 el.onpointerdown=e=>{if(touch||e.button!==0)return;touch={id:e.pointerId,x:e.clientX,y:e.clientY};el.setPointerCapture(e.pointerId)};
 el.onpointerup=e=>{if(touch?.id!==e.pointerId)return;const dy=touch.y-e.clientY,dx=touch.x-e.clientX;touch=null;if(dy>25||Math.hypot(dx,dy)<10)flipPatty()};
@@ -277,14 +323,20 @@ function showMenu(result=null){
  intro.classList.remove('hide');
  const title=result?'SHIFT COMPLETE! 🎉':'🍳 KITCHEN CHAOS!';
  const next=NIGHTS[progress.nights];
- const campaignSummary=result?.night?`<p><b>${result.night.name}: ${result.passed?'cleared!':'not cleared yet'}</b>${result.passed?'':'. Serve every ticket to move on. You can retry the night and keep the money you earned.'}</p>${result.night.critic?`<p>${result.passed?`⭐ ${result.stars}/3 stars. ${result.stars===3?'“I’d come back for seconds.”':result.waste?'“Good plate, but I smelled something burning.”':'“Good plate, but I waited a little too long.”'}`:'Margo Crumb needs her Midnight Special and both other tables served for a passing review.'}</p>`:''}`:'';
- const summary=result?`<p>You served <b>${result.served}</b> and missed <b>${result.missed}</b>. <b>$${result.earned}</b> added to your diner bank.</p>${result.mode==='rush'?`<p><b>${result.served>=RUSH_GOAL?'🏆 Lunch Rush cleared!':`Lunch Rush: ${result.served}/${RUSH_GOAL} served`}</b>${result.bonus?` First clear bonus: $${result.bonus}.`:''}</p>`:''}${campaignSummary}`:'<p>Keep the grill sizzling, shake fries in the basket and stack burgers by hand.</p>';
- modal.innerHTML=`<h1>${title}</h1><h2>${result?'Sizzling Spoon Diner':'DINER NIGHTS'}</h2>${summary}
+ const campaignSummary=result?.night&&result.mode!=='regulars'?`<p><b>${result.night.name}: ${result.passed?'cleared!':'not cleared yet'}</b>${result.passed?'':'. Serve every ticket to move on. You can retry the night and keep the money you earned.'}</p>${result.night.critic?`<p>${result.passed?`⭐ ${result.stars}/3 stars. ${result.stars===3?'“I’d come back for seconds.”':result.waste?'“Good plate, but I smelled something burning.”':'“Good plate, but I waited a little too long.”'}`:'Margo Crumb needs her Midnight Special and both other tables served for a passing review.'}</p>`:''}`:'';
+ const regularSummary=result?.mode==='regulars'?`<p><b>${result.passed?'Regulars’ shift cleared!':'Regulars served: '+result.served+'/'+REGULARS.menu.length}</b>${result.bonus?' · First clear bonus: $'+result.bonus:''}</p>`:'';
+ const summary=result?`<p>You served <b>${result.served}</b> and missed <b>${result.missed}</b>. <b>$${result.earned}</b> added to your diner bank.</p>${result.mode==='rush'?`<p><b>${result.served>=RUSH_GOAL?'🏆 Lunch Rush cleared!':`Lunch Rush: ${result.served}/${RUSH_GOAL} served`}</b>${result.bonus?` First clear bonus: $${result.bonus}.`:''}</p>`:''}${campaignSummary}${regularSummary}`:'<p>Keep the grill sizzling, shake fries in the basket and stack burgers by hand.</p>';
+ modal.innerHTML=`<h1>${title}</h1><h2>${result?'Sizzling Spoon Diner':'THE REGULARS'}</h2>${summary}
  <section class="diner-card" aria-label="Diner Nights campaign">
   <h3>🌙 Diner Nights · ${progress.nights}/${NIGHTS.length} cleared</h3>
   ${next?`<p><b>${next.name}</b> · ${next.brief}</p><button id="campaignStart" class="campaign-start">${result?.night===next&&!result.passed?'Retry':'Play'} ${next.name}</button>`:`<p>Campaign complete! Margo Crumb’s best review: <b>${progress.criticStars}/3 stars</b>.</p>`}
   <ol>${NIGHTS.map((n,i)=>`<li>${n.name} · ${progress.nights>i?'Cleared ✓':i===progress.nights?'Ready':'Locked'}</li>`).join('')}</ol>
   ${NIGHTS.slice(0,progress.nights).map((n,i)=>`<button class="replay" data-night="${i}">Replay ${n.name}</button>`).join('')}
+ </section>
+ <section class="diner-card regular-card" aria-label="The Regulars special shift">
+  <h3>🥒 The Regulars · Best ${progress.regularsBest}/${REGULARS.menu.length}</h3>
+  <p>Three familiar faces, three very particular orders. Slice pickles by hand and read the tickets before stacking. Serve them all for a one-time $${REGULARS_BONUS} bonus.</p>
+  <button id="regularsStart" class="campaign-start">Play The Regulars</button>
  </section>
  <div class="shift-options"><button id="normalStart">🍽️ Normal Shift</button><button id="rushStart" class="rush-start">🔥 Lunch Rush</button></div>
  <p class="shift-line">Normal Shift and Lunch Rush use the original fryer. Lunch Rush: serve ${RUSH_GOAL} in 2 minutes. Best: ${progress.rushBest}${progress.rushWon?' • Cleared ✓':''}.</p>
@@ -293,6 +345,7 @@ function showMenu(result=null){
  modal.scrollTop=0;
  if(next)bindTap($('#campaignStart'),()=>start('campaign',progress.nights));
  for(const button of modal.querySelectorAll('[data-night]'))bindTap(button,()=>start('campaign',Number(button.dataset.night)));
+ bindTap($('#regularsStart'),()=>start('regulars'));
  bindTap($('#normalStart'),()=>start('normal'));bindTap($('#rushStart'),()=>start('rush'));
  bindTap($('#buyGrill'),()=>{if(!progress.grill&&progress.bank>=COST){progress.bank-=COST;progress.grill=true;saveProgress();showMenu(result)}});
 }
@@ -303,7 +356,10 @@ function finish(){
  if(night){
   missed=night.menu.length-served;
   passed=served===night.menu.length&&(!night.critic||criticRate>0);
-  if(passed){
+  if(mode==='regulars'){
+   if(passed&&progress.regularsBest<REGULARS.menu.length)bonus=REGULARS_BONUS;
+   progress.regularsBest=Math.max(progress.regularsBest,served);
+  }else if(passed){
    if(nightIndex===progress.nights)progress.nights++;
    if(night.critic){stars=waste?2:criticRate;progress.criticStars=Math.max(progress.criticStars,stars)}
   }
@@ -312,8 +368,8 @@ function finish(){
 }
 function start(nextMode,index=0){
  if(playing)return;
- mode=nextMode;nightIndex=index;night=mode==='campaign'?NIGHTS[index]:null;$('#app').dataset.shift=mode;
- time=night?night.limit:mode==='rush'?120:150;cash=0;served=0;orders=[];nextOrder=0;spawnIn=mode==='rush'?14:24;prep=0;prepared=0;cheese=0;combo=0;missed=0;waste=0;criticRate=0;selectedOrder=null;patty=null;fries=null;burgers=0;portions=0;stack=[];platedFries=false;playing=true;last=performance.now();
+ mode=nextMode;nightIndex=index;night=mode==='regulars'?REGULARS:mode==='campaign'?NIGHTS[index]:null;$('#app').dataset.shift=mode;
+ time=night?night.limit:mode==='rush'?120:150;cash=0;served=0;orders=[];nextOrder=0;spawnIn=mode==='rush'?14:24;prep=0;prepared=0;prepKind='salad';pickleCuts=0;pickles=0;cheese=0;combo=0;missed=0;waste=0;criticRate=0;selectedOrder=null;patty=null;fries=null;burgers=0;portions=0;stack=[];platedFries=false;playing=true;last=performance.now();
  $('#intro').classList.add('hide');$('#clock').textContent=`⏱ ${fmt(time)}`;$('#money').textContent='💰 $0';$('#served').textContent='0 served';updateChallenge();order();switchTo('prep');cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
 }
 showMenu();render();
